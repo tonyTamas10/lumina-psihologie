@@ -66,13 +66,15 @@ export function ServiceExplorer() {
   return (
     <div className="service-explorer">
       <div className="service-index" role="tablist" aria-label="Servicii disponibile">
-        {services.map((service) => (
+        {services.map((service, index) => (
           <button
             key={service.id}
             type="button"
             role="tab"
             aria-selected={active.id === service.id}
             aria-controls="service-detail"
+            data-reveal="left"
+            data-delay={String(index % 3)}
             className="service-index-button"
             onClick={() => setActiveId(service.id)}
           >
@@ -84,6 +86,7 @@ export function ServiceExplorer() {
       </div>
 
       <article id="service-detail" role="tabpanel" key={active.id} className="service-detail">
+        <span className="service-detail-label" aria-hidden="true">SERVICE / {active.number}</span>
         <div className="service-orbit" aria-hidden="true"><span>{active.number}</span></div>
         <div className="relative z-10">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#cbb991]">{active.kicker}</p>

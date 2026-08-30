@@ -8,6 +8,28 @@ export function ScrollMotion() {
     root.classList.add('motion-ready');
     const header = document.querySelector<HTMLElement>('.site-header');
 
+    window.history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
+    }
+
+    const onInternalNavigation = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!target?.hash) return;
+      const section = document.getElementById(decodeURIComponent(target.hash.slice(1)));
+      if (!section) return;
+
+      event.preventDefault();
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      section.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
+    document.addEventListener('click', onInternalNavigation);
+
     const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -49,8 +71,10 @@ export function ScrollMotion() {
 
     return () => {
       observer.disconnect();
+      document.removeEventListener('click', onInternalNavigation);
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
+      window.history.scrollRestoration = 'auto';
       root.classList.remove('motion-ready');
     };
   }, []);

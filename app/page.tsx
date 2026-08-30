@@ -1,15 +1,13 @@
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Check,
-  HeartHandshake,
   Leaf,
   MessageCircle,
-  Sparkles,
 } from 'lucide-react';
 import { BookingForm } from './booking-form';
 import { ScrollMotion } from './scroll-motion';
+import { ServiceExplorer } from './service-explorer';
 
 export default function Home() {
   return (
@@ -61,6 +59,16 @@ export default function Home() {
           <p className="max-w-[180px] text-[10px] uppercase leading-5 tracking-[0.18em] text-white/65">Cabinet individual de psihologie clinică și psihoterapie</p>
           <p className="text-[11px] tracking-[0.14em] text-white/70">BUCUREȘTI · 2026</p>
         </div>
+        <div className="hero-note hidden lg:block">
+          <div className="flex items-center justify-between gap-8">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173c35]/55">Primul pas</span>
+            <span className="size-2 rounded-full bg-[#658b7f] shadow-[0_0_0_5px_rgba(101,139,127,.14)]" />
+          </div>
+          <p className="mt-6 font-serif text-2xl italic leading-tight text-[#173c35]">O conversație de cunoaștere.</p>
+          <div className="mt-6 flex items-center justify-between border-t border-[#173c35]/15 pt-4 text-[10px] uppercase tracking-[0.13em] text-[#173c35]/55">
+            <span>15 minute</span><span>fără cost</span>
+          </div>
+        </div>
       </section>
 
       <section id="abordare" data-reveal className="relative bg-[#f3efe7] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
@@ -87,32 +95,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="servicii" data-reveal className="bg-[#e3ddd1] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
+      <div className="value-rail" aria-hidden="true">
+        <div className="value-rail-track">
+          <span>claritate</span><i>✦</i><span>spațiu sigur</span><i>✦</i><span>ritmul tău</span><i>✦</i><span>prezență</span><i>✦</i><span>claritate</span><i>✦</i><span>spațiu sigur</span><i>✦</i><span>ritmul tău</span><i>✦</i><span>prezență</span><i>✦</i>
+        </div>
+      </div>
+
+      <section id="servicii" className="relative overflow-hidden bg-[#e3ddd1] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
+        <div className="absolute -left-32 top-40 size-72 rounded-full border border-[#173c35]/10" aria-hidden="true" />
         <div className="mx-auto max-w-[1312px]">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">02 · Cum te pot ajuta</p>
-              <h2 className="section-title mt-8 max-w-3xl">Spațiu pentru lucrurile care contează.</h2>
+          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+            <div data-reveal>
+              <p className="eyebrow">02 · Servicii</p>
+              <h2 className="section-title mt-8 max-w-2xl">Sprijin potrivit pentru locul în care ești.</h2>
             </div>
-            <p className="max-w-sm text-[15px] leading-7 text-[#60736d]">Fiecare proces terapeutic este diferit. Acestea sunt doar câteva dintre temele cu care putem începe.</p>
+            <div data-reveal className="flex items-end justify-between gap-8 lg:pb-3">
+              <p className="max-w-lg text-[15px] leading-7 text-[#60736d]">De la consiliere individuală și terapie de cuplu, până la evaluări psihologice și ședințe online. Alege punctul de pornire, iar detaliile le clarificăm împreună.</p>
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#77847f] md:block">Selectează un serviciu ↓</span>
+            </div>
           </div>
-          <div className="mt-16 grid border-y border-[#173c35]/15 md:grid-cols-3">
-            {[
-              { number: '01', icon: Sparkles, title: 'Anxietate & copleșire', text: 'Când mintea nu se mai oprește, corpul rămâne în alertă, iar liniștea pare tot mai departe.' },
-              { number: '02', icon: HeartHandshake, title: 'Relații & atașament', text: 'Pentru tipare care se repetă, granițe greu de pus și nevoia de conexiuni mai sigure.' },
-              { number: '03', icon: Leaf, title: 'Schimbare & identitate', text: 'În perioade de tranziție, pierdere, epuizare sau când simți că te-ai îndepărtat de tine.' },
-            ].map((service) => (
-              <article key={service.number} data-reveal className="service-card group border-[#173c35]/15 py-9 md:px-8 md:first:pl-0 md:last:pr-0">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold tracking-[0.16em] text-[#6f7f79]">{service.number}</span>
-                  <service.icon className="text-[#876f45] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" size={27} strokeWidth={1.25} />
-                </div>
-                <h3 className="mt-20 max-w-[250px] text-3xl font-normal leading-tight tracking-[-0.04em] text-[#173c35]">{service.title}</h3>
-                <p className="mt-6 max-w-[310px] text-sm leading-7 text-[#61716c]">{service.text}</p>
-                <a href="#programare" className="mt-10 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#173c35]">Explorează <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></a>
-              </article>
-            ))}
-          </div>
+          <div data-reveal className="mt-16"><ServiceExplorer /></div>
         </div>
       </section>
 

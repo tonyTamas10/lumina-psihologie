@@ -101,11 +101,8 @@ a { text-decoration: none; }
 .button-primary { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 999px; background: #f3eee5; padding: 1rem 1.5rem; color: #173c35; font-size: 0.875rem; font-weight: 600; transition: transform 200ms ease, background 200ms ease; }
 .button-primary:hover { transform: translateY(-2px); background: white; }
 
-.hero-note { position: absolute; z-index: 12; right: 4rem; bottom: 6.5rem; width: 250px; opacity: 0; border: 1px solid rgb(255 255 255 / .4); border-radius: 1.2rem; background: rgb(245 240 231 / .88); padding: 1.35rem; box-shadow: 0 24px 60px rgb(16 43 39 / .22); transform: translateY(20px) scale(.98); backdrop-filter: blur(18px); animation: noteEnter 900ms cubic-bezier(.2,.75,.2,1) 900ms forwards, noteFloat 6s ease-in-out 1.8s infinite; }
 @keyframes headerEnter { to { opacity: 1; transform: translateY(0); } }
 @keyframes navItemIn { to { opacity: 1; transform: translateY(0); } }
-@keyframes noteEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes noteFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 .eyebrow { display: flex; align-items: center; gap: 0.75rem; color: #687872; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: #687872; }
@@ -277,7 +274,7 @@ a { text-decoration: none; }
   .motion-ready [data-reveal] { opacity: 1; transform: none; }
   .motion-ready [data-reveal='clip'] { clip-path: none; }
   .value-rail-track { animation: none; }
-  .site-header > div, .nav-link, .hero-note { opacity: 1; transform: none; animation: none; }
+  .site-header > div, .nav-link { opacity: 1; transform: none; animation: none; }
   .approach-seal::before, .hero-scroll-cue i { animation: none; }
   .hero-media { transform: none; }
 }

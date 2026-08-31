@@ -60,16 +60,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="hero-note hidden lg:block">
-          <div className="flex items-center justify-between gap-8">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173c35]/55">Primul pas</span>
-            <span className="size-2 rounded-full bg-[#658b7f] shadow-[0_0_0_5px_rgba(101,139,127,.14)]" />
-          </div>
-          <p className="mt-6 font-serif text-2xl italic leading-tight text-[#173c35]">O conversație de cunoaștere.</p>
-          <div className="mt-6 flex items-center justify-between border-t border-[#173c35]/15 pt-4 text-[10px] uppercase tracking-[0.13em] text-[#173c35]/55">
-            <span>15 minute</span><span>fără cost</span>
-          </div>
-        </div>
         <a href="#abordare" className="hero-scroll-cue hidden lg:flex" aria-label="Derulează spre secțiunea următoare"><span>Scroll pentru a descoperi</span><i /></a>
       </section>
 

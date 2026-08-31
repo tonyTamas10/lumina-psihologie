@@ -81,7 +81,7 @@ export default function Home() {
               <p className="eyebrow">01 · Abordare</p>
               <div className="approach-seal mt-12 hidden lg:grid">
                 <Leaf size={28} strokeWidth={1.1} />
-                <span>siguranță<br />claritate<br />ritmul tău</span>
+                <span>nu ai nevoie<br />de un diagnostic<br />ca să începi</span>
               </div>
             </div>
             <div className="relative z-10">
@@ -92,29 +92,48 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t border-[#173c35]/15 pt-10 lg:ml-[35%] lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
-            <p data-reveal="up" className="text-xl leading-9 tracking-[-0.015em] text-[#294c44] md:text-2xl md:leading-10">
-              Terapia este un proces colaborativ, construit în ritmul tău. Împreună, facem loc pentru ceea ce a fost prea greu de purtat singur.
-            </p>
-            <div data-reveal="up" data-delay="1" className="relative pl-8">
-              <span className="absolute left-0 top-1 h-14 w-px bg-[#a98c58]" />
-              <p className="text-[15px] leading-7 text-[#60736d]">Lucrez integrativ, cu blândețe și claritate, îmbinând înțelegerea emoțională cu instrumente practice. Fără judecată. Fără rețete universale.</p>
+          <div className="approach-guide mt-16 lg:mt-24">
+            <div data-reveal="left" className="approach-guide-intro">
+              <span className="approach-guide-kicker">Un punct de orientare</span>
+              <p className="approach-guide-question">Poate fi un moment bun să ceri sprijin dacă…</p>
+              <p className="approach-guide-lead">Nu trebuie să aștepți ca lucrurile să devină insuportabile. Uneori, primul semn este doar senzația că ai obosit să le duci la fel.</p>
+              <span className="approach-guide-note">Nu este o listă de diagnostic, ci o invitație la reflecție.</span>
+            </div>
+
+            <div className="approach-signals" role="list" aria-label="Situații în care terapia poate fi de ajutor">
+              {[
+                ['01', 'Mintea nu se oprește', 'Gânduri repetitive, scenarii și o stare de alertă care îți consumă energia.'],
+                ['02', 'Funcționezi, dar ești epuizat(ă)', 'Din exterior pare că te descurci; în interior, nu mai rămâne spațiu pentru tine.'],
+                ['03', 'Aceleași tipare revin', 'Conflicte, limite greu de pus sau relații în care ajungi mereu în același loc.'],
+                ['04', 'Treci printr-o schimbare', 'O pierdere, o decizie sau un rol nou care îți cere să te reașezi.'],
+              ].map(([number, title, text], index) => (
+                <article key={number} role="listitem" data-reveal="up" data-delay={String(index % 3)} className="approach-signal">
+                  <div className="approach-signal-top"><span>{number}</span><i aria-hidden="true" /></div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
             </div>
           </div>
 
-          <div className="approach-principles mt-16 lg:mt-24">
-            {[
-              ['01', 'Înțelegere', 'Privim dincolo de simptom și descoperim ce încearcă să protejeze.'],
-              ['02', 'Reglare', 'Construim resurse pentru ca emoțiile să poată fi simțite, nu doar controlate.'],
-              ['03', 'Schimbare', 'Transformăm insight-ul în alegeri concrete, care se potrivesc vieții tale.'],
-            ].map(([number, title, text], index) => (
-              <article key={number} data-reveal={index === 1 ? 'up' : index === 0 ? 'left' : 'right'} data-delay={String(index)} className="principle-card group">
-                <span className="principle-number">{number}</span>
-                <div className="principle-line" />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
+          <div className="approach-method mt-12 lg:mt-16">
+            <div data-reveal="clip" className="approach-method-intro">
+              <span>Cum lucrăm</span>
+              <p>Nu primești o rețetă. Construim împreună un mod mai clar de a înțelege ce se întâmplă și ce poți face diferit.</p>
+            </div>
+            <div className="approach-method-steps">
+              {[
+                ['01', 'Clarificăm', 'Punem în cuvinte ce simți, ce te apasă și de ce ai nevoie acum.'],
+                ['02', 'Înțelegem', 'Observăm tiparele, reacțiile și povestea din spatele lor, fără judecată.'],
+                ['03', 'Exersăm', 'Transformăm înțelegerea în limite, alegeri și instrumente potrivite vieții tale.'],
+              ].map(([number, title, text], index) => (
+                <article key={number} data-reveal="up" data-delay={String(index)} className="approach-method-step">
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

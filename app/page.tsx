@@ -60,10 +60,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 right-0 z-10 hidden w-[52%] items-end justify-between px-12 pb-9 text-white lg:flex">
-          <p className="max-w-[180px] text-[10px] uppercase leading-5 tracking-[0.18em] text-white/65">Cabinet individual de psihologie clinică și psihoterapie</p>
-          <p className="text-[11px] tracking-[0.14em] text-white/70">BUCUREȘTI · 2026</p>
-        </div>
         <div className="hero-note hidden lg:block">
           <div className="flex items-center justify-between gap-8">
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173c35]/55">Primul pas</span>

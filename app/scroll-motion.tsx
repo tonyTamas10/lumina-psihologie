@@ -8,10 +8,9 @@ export function ScrollMotion() {
     root.classList.add('motion-ready');
     const header = document.querySelector<HTMLElement>('.site-header');
 
-    window.history.scrollRestoration = 'manual';
     if (window.location.hash) {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-      requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
 
     const onInternalNavigation = (event: MouseEvent) => {
@@ -74,7 +73,6 @@ export function ScrollMotion() {
       document.removeEventListener('click', onInternalNavigation);
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
-      window.history.scrollRestoration = 'auto';
       root.classList.remove('motion-ready');
     };
   }, []);

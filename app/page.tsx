@@ -11,7 +11,7 @@ import { ServiceExplorer } from './service-explorer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
       <ScrollMotion />
       <header className="site-header fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-6 md:px-10 lg:px-16">

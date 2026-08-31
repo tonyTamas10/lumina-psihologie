@@ -49,7 +49,7 @@ export default function Home() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#dbc9a7]">Psihoterapie pentru adulți · București & online</p>
             </div>
             <h1 className="reveal relative font-heading text-[clamp(3.8rem,7vw,7.3rem)] font-normal leading-[0.88] tracking-[-0.06em] text-[#f5f0e7]" style={{ animationDelay: '180ms' }}>
-              Un loc pentru <span className="block font-serif italic text-[#d9c6a4]">ce simți.<sup className="ml-3 align-top text-xs not-italic tracking-[0.12em] text-[#d9c6a4]/55">01</sup></span>
+              Un loc pentru <span className="block font-serif italic text-[#d9c6a4]">ce simți.</span>
             </h1>
             <p className="reveal mt-8 max-w-lg text-base leading-7 text-[#e5eee9]/75 md:text-lg md:leading-8" style={{ animationDelay: '260ms' }}>
               Uneori, primul pas nu este să ai toate răspunsurile. Este să găsești un spațiu sigur în care să poți pune întrebările potrivite.

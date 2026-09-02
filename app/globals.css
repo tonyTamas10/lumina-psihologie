@@ -168,14 +168,24 @@ a { text-decoration: none; }
 .service-index-number { font-size: .62rem; letter-spacing: .12em; color: #9a8256; }
 .service-index-arrow { opacity: 0; transform: translate(-4px, 4px); transition: opacity 240ms ease, transform 240ms ease; }
 .service-index-button[aria-selected='true'] .service-index-arrow { opacity: 1; transform: translate(0); }
-.service-detail { position: relative; min-height: 590px; overflow: hidden; background: #173c35; padding: 2rem; animation: serviceIn 520ms cubic-bezier(.2,.75,.2,1); }
+.service-detail { position: relative; isolation: isolate; min-height: 590px; overflow: hidden; background: #173c35; padding: 2rem; }
 .service-detail::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 90% 12%, rgb(203 185 145 / .13), transparent 36%); }
+.service-detail::after { content: ''; position: absolute; z-index: 20; inset: 0; background: #21483f; pointer-events: none; transform-origin: right center; animation: serviceVeilOut 760ms cubic-bezier(.22, 1, .36, 1) both; }
+.service-detail-copy > * { animation: serviceContentIn 640ms cubic-bezier(.22, 1, .36, 1) both; }
+.service-detail-copy > :nth-child(1) { animation-delay: 120ms; }
+.service-detail-copy > :nth-child(2) { animation-delay: 170ms; }
+.service-detail-copy > :nth-child(3) { animation-delay: 230ms; }
+.service-detail-copy > :nth-child(4) { animation-delay: 290ms; }
+.service-detail-facts { animation: serviceContentIn 620ms 340ms cubic-bezier(.22, 1, .36, 1) both; }
+.service-detail-cta { animation: serviceContentIn 560ms 410ms cubic-bezier(.22, 1, .36, 1) both; }
 .service-detail-label { position: absolute; right: 1.2rem; bottom: 1rem; color: rgb(255 255 255 / .08); font-size: .55rem; letter-spacing: .22em; writing-mode: vertical-rl; }
-.service-orbit { position: absolute; right: -95px; top: -95px; display: grid; width: 310px; height: 310px; place-items: center; border-radius: 999px; border: 1px solid rgb(219 201 167 / .22); color: rgb(219 201 167 / .2); font-family: Georgia, serif; font-size: 8rem; font-style: italic; }
+.service-orbit { position: absolute; right: -95px; top: -95px; display: grid; width: 310px; height: 310px; place-items: center; border-radius: 999px; border: 1px solid rgb(219 201 167 / .22); color: rgb(219 201 167 / .2); font-family: Georgia, serif; font-size: 8rem; font-style: italic; animation: serviceOrbitIn 900ms 120ms cubic-bezier(.22, 1, .36, 1) both; }
 .service-orbit::before, .service-orbit::after { content: ''; position: absolute; border-radius: inherit; border: 1px solid rgb(219 201 167 / .1); }
 .service-orbit::before { inset: 36px; }
 .service-orbit::after { inset: 72px; }
-@keyframes serviceIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes serviceVeilOut { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes serviceContentIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes serviceOrbitIn { from { opacity: 0; transform: translate(18px, -12px) scale(.96); } to { opacity: 1; transform: translate(0) scale(1); } }
 
 .process-section::before { content: ''; position: absolute; left: -20vw; top: -35vw; width: 70vw; height: 70vw; border: 1px solid rgb(219 201 167 / .08); border-radius: 50%; box-shadow: 0 0 0 6vw rgb(219 201 167 / .018), 0 0 0 12vw rgb(219 201 167 / .012); }
 .process-compass { display: flex; max-width: 330px; align-items: center; gap: .8rem; color: rgb(255 255 255 / .38); font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; }
@@ -286,6 +296,8 @@ a { text-decoration: none; }
   * { transition-duration: 0.01ms !important; }
   .motion-ready [data-reveal] { opacity: 1; transform: none; }
   .motion-ready [data-reveal='clip'] { clip-path: none; }
+  .service-detail::after { display: none; }
+  .service-detail-copy > *, .service-detail-facts, .service-detail-cta, .service-orbit { opacity: 1; transform: none; animation: none; }
   .site-header > div, .nav-link { opacity: 1; transform: none; animation: none; }
   .approach-seal::before, .hero-scroll-cue i { animation: none; }
   .hero-media { transform: none; }

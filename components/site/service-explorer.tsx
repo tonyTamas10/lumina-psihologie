@@ -1,13 +1,45 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { services } from '@/content/site-content';
 
 type ServiceId = (typeof services)[number]['id'];
 
 export function ServiceExplorer() {
-  const [activeId, setActiveId] = useState<ServiceId>(services[0].id);
-  const active = services.find((service) => service.id === activeId) ?? services[0];
+  const [selectedId, setSelectedId] = useState<ServiceId>(services[0].id);
+  const [displayedId, setDisplayedId] = useState<ServiceId>(services[0].id);
+  const [isLeaving, setIsLeaving] = useState(false);
+  const transitionTimer = useRef<number | null>(null);
+  const active = services.find((service) => service.id === displayedId) ?? services[0];
+
+  useEffect(() => () => {
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+  }, []);
+
+  const selectService = (serviceId: ServiceId) => {
+    if (serviceId === selectedId && !isLeaving) return;
+
+    setSelectedId(serviceId);
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedId(serviceId);
+      setIsLeaving(false);
+      return;
+    }
+
+    if (serviceId === displayedId) {
+      setIsLeaving(false);
+      return;
+    }
+
+    setIsLeaving(true);
+    transitionTimer.current = window.setTimeout(() => {
+      setDisplayedId(serviceId);
+      setIsLeaving(false);
+      transitionTimer.current = null;
+    }, 240);
+  };
 
   return (
     <div className="service-explorer">
@@ -18,12 +50,12 @@ export function ServiceExplorer() {
             type="button"
             role="tab"
             id={`service-tab-${service.id}`}
-            aria-selected={active.id === service.id}
+            aria-selected={selectedId === service.id}
             aria-controls="service-detail"
             data-reveal="left"
             data-delay={String(index % 3)}
             className="service-index-button"
-            onClick={() => setActiveId(service.id)}
+            onClick={() => selectService(service.id)}
           >
             <span className="service-index-number">{service.number}</span>
             <span>{service.title}</span>
@@ -38,6 +70,7 @@ export function ServiceExplorer() {
         key={active.id}
         aria-labelledby={`service-tab-${active.id}`}
         aria-live="polite"
+        data-phase={isLeaving ? 'leaving' : 'idle'}
         className="service-detail"
       >
         <span className="service-detail-label" aria-hidden="true">SERVICE / {active.number}</span>

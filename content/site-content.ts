@@ -1,0 +1,108 @@
+export const siteConfig = {
+  name: 'Lumina',
+  practitioner: 'Ana Ionescu',
+  role: 'Psiholog clinician · Psihoterapeut integrativ',
+  email: 'buna@lumina-psihologie.ro',
+  phone: '+40 720 000 000',
+  phoneHref: '+40720000000',
+  address: ['Str. Pictor Arthur Verona', 'București, Sector 1'],
+} as const;
+
+export const navigationItems = [
+  { label: 'Abordare', href: '#abordare' },
+  { label: 'Servicii', href: '#servicii' },
+  { label: 'Despre mine', href: '#despre' },
+  { label: 'Experiență', href: '#experienta' },
+] as const;
+
+export const approachSignals = [
+  { number: '01', title: 'Mintea nu se oprește', text: 'Gânduri repetitive, scenarii și o stare de alertă care îți consumă energia.' },
+  { number: '02', title: 'Funcționezi, dar ești epuizat(ă)', text: 'Din exterior pare că te descurci; în interior, nu mai rămâne spațiu pentru tine.' },
+  { number: '03', title: 'Aceleași tipare revin', text: 'Conflicte, limite greu de pus sau relații în care ajungi mereu în același loc.' },
+  { number: '04', title: 'Treci printr-o schimbare', text: 'O pierdere, o decizie sau un rol nou care îți cere să te reașezi.' },
+] as const;
+
+export const approachSteps = [
+  { number: '01', title: 'Clarificăm', text: 'Punem în cuvinte ce simți, ce te apasă și de ce ai nevoie acum.' },
+  { number: '02', title: 'Înțelegem', text: 'Observăm tiparele, reacțiile și povestea din spatele lor, fără judecată.' },
+  { number: '03', title: 'Exersăm', text: 'Transformăm înțelegerea în limite, alegeri și instrumente potrivite vieții tale.' },
+] as const;
+
+export const services = [
+  {
+    id: 'individual',
+    number: '01',
+    title: 'Consiliere individuală',
+    kicker: 'Pentru tine',
+    text: 'Un spațiu unu-la-unu pentru anxietate, stres, epuizare, stimă de sine, dificultăți relaționale sau perioade în care simți că ai pierdut direcția.',
+    details: ['50 minute', 'Cabinet sau online', 'Adulți 18+'],
+    themes: ['Anxietate', 'Burnout', 'Relații', 'Tranziții'],
+  },
+  {
+    id: 'couple',
+    number: '02',
+    title: 'Psihoterapie de cuplu',
+    kicker: 'Pentru voi',
+    text: 'Pentru cupluri care vor să înțeleagă conflictele repetitive, să repare conexiunea și să construiască un mod mai sigur de a comunica.',
+    details: ['75 minute', 'În cabinet', 'Ritm stabilit împreună'],
+    themes: ['Comunicare', 'Încredere', 'Intimitate', 'Separare'],
+  },
+  {
+    id: 'weapon',
+    number: '03',
+    title: 'Evaluare port-armă',
+    kicker: 'Evaluare avizată',
+    text: 'Evaluare psihologică realizată într-un cadru profesionist și confidențial. Documentele necesare și etapele evaluării se confirmă înaintea programării.',
+    details: ['În cabinet', 'Doar cu programare', 'Eliberare documente'],
+    themes: ['Interviu', 'Probe specifice', 'Aviz psihologic'],
+  },
+  {
+    id: 'online',
+    number: '04',
+    title: 'Psihoterapie online',
+    kicker: 'De oriunde',
+    text: 'Aceeași prezență și continuitate terapeutică, într-un format flexibil, potrivit dacă locuiești în alt oraș, călătorești sau preferi spațiul propriu.',
+    details: ['50 minute', 'Apel video', 'Program flexibil'],
+    themes: ['Individual', 'Continuitate', 'Accesibilitate'],
+  },
+  {
+    id: 'clinical',
+    number: '05',
+    title: 'Evaluare psihologică',
+    kicker: 'Claritate clinică',
+    text: 'Evaluare structurată pentru înțelegerea funcționării emoționale și cognitive, urmată de feedback clar și recomandări adaptate situației tale.',
+    details: ['1–2 întâlniri', 'În cabinet', 'Raport la cerere'],
+    themes: ['Evaluare clinică', 'Feedback', 'Recomandări'],
+  },
+  {
+    id: 'parents',
+    number: '06',
+    title: 'Consiliere parentală',
+    kicker: 'Pentru familie',
+    text: 'Sprijin pentru părinți care vor să înțeleagă mai bine nevoile copilului, dinamica familiei și propriile reacții în momentele dificile.',
+    details: ['50 minute', 'Cabinet sau online', 'Părinte / părinți'],
+    themes: ['Limite', 'Conectare', 'Reglare emoțională'],
+  },
+] as const;
+
+export const processSteps = [
+  { number: '01', title: 'Ne auzim', text: 'O discuție de 15 minute, fără cost, ca să vedem dacă simți că putem lucra bine împreună.', meta: '15 min' },
+  { number: '02', title: 'Ne cunoaștem', text: 'Primele ședințe sunt despre contextul tău, nevoile tale și schimbarea pe care o cauți.', meta: '1–2 ședințe' },
+  { number: '03', title: 'Construim', text: 'Stabilim un ritm, o direcție și repere clare care se potrivesc vieții tale reale.', meta: 'ritmul tău' },
+  { number: '04', title: 'Reevaluăm', text: 'Observăm ce se schimbă, ajustăm procesul și consolidăm ceea ce începe să funcționeze.', meta: 'împreună' },
+] as const;
+
+export const aboutFacts = [
+  { number: '01', label: 'Formare', value: 'Psihoterapie integrativă' },
+  { number: '02', label: 'Practică', value: 'Lucru individual cu adulți' },
+  { number: '03', label: 'Cadru', value: 'Confidențial și colaborativ' },
+] as const;
+
+export const experienceEntries = [
+  { year: '2014', label: 'Început', title: 'Psihologie clinică', text: 'Absolvirea studiilor de specialitate și primele experiențe de evaluare și consiliere psihologică.' },
+  { year: '2017', label: 'Formare', title: 'Psihoterapie integrativă', text: 'Formare profesională aprofundată, practică supervizată și integrarea mai multor perspective terapeutice.' },
+  { year: '2020', label: 'Cabinet', title: 'Practică individuală', text: 'Deschiderea cabinetului propriu și consolidarea lucrului individual cu adulți, în format fizic și online.' },
+  { year: '2024 — azi', label: 'Evoluție', title: 'Formare continuă', text: 'Supervizare, dezvoltare profesională și specializare în anxietate, relații, atașament și tranziții de viață.' },
+] as const;
+
+export const valueRailItems = ['claritate', 'spațiu sigur', 'ritmul tău', 'prezență'] as const;

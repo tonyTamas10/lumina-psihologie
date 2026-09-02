@@ -142,6 +142,23 @@ a { text-decoration: none; }
 .approach-method-step > span { color: #927a4d; font-family: Georgia, serif; font-size: .9rem; font-style: italic; }
 .approach-method-step h3 { margin-top: 4.1rem; color: #173c35; font-size: 1.45rem; font-weight: 400; letter-spacing: -.04em; }
 .approach-method-step p { max-width: 280px; margin-top: 1rem; color: #687872; font-size: .78rem; line-height: 1.75; }
+.services-intro { position: relative; z-index: 1; }
+.services-intro-rail { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .75rem 1rem; border-block: 1px solid rgb(23 60 53 / .16); padding: .9rem 0; color: #173c35; }
+.services-intro-number { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgb(23 60 53 / .22); border-radius: 999px; color: #8a744a; font-family: Georgia, serif; font-size: .76rem; font-style: italic; }
+.services-intro-label { font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.services-intro-count { grid-column: 2; color: #6a7974; font-size: .58rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.services-intro-grid { display: grid; gap: 3.5rem; padding-top: 3.5rem; }
+.services-intro-title > p { display: flex; align-items: center; gap: .8rem; color: #8a744a; font-size: .65rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.services-intro-title > p::before { content: ''; width: 2.2rem; height: 1px; background: currentColor; }
+.services-intro-title h2 { max-width: 850px; margin-top: 1.5rem; color: #173c35; font-size: clamp(3.2rem, 6.5vw, 7rem); font-weight: 400; letter-spacing: -.065em; line-height: .9; }
+.services-intro-title em { display: block; margin-top: .08em; color: #775f39; font-family: Georgia, serif; font-weight: 400; letter-spacing: -.05em; }
+.services-intro-guide { position: relative; align-self: end; border-left: 1px solid rgb(23 60 53 / .22); padding: .25rem 0 .25rem 1.5rem; }
+.services-intro-guide::before { content: ''; position: absolute; left: -4px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: #a98c58; box-shadow: 0 0 0 6px rgb(169 140 88 / .1); }
+.services-intro-guide > span { color: #173c35; font-family: Georgia, serif; font-size: 1.18rem; font-style: italic; }
+.services-intro-guide p { max-width: 520px; margin-top: 1.2rem; color: #60736d; font-size: .9rem; line-height: 1.85; }
+.services-intro-guide a { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.6rem; color: #173c35; font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.services-intro-guide a i { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgb(23 60 53 / .2); border-radius: 999px; font-size: .8rem; font-style: normal; transition: background 220ms ease, color 220ms ease, transform 220ms ease; }
+.services-intro-guide a:hover i { background: #173c35; color: #f5f0e7; transform: translateY(3px); }
 .service-explorer { display: grid; overflow: hidden; border: 1px solid rgb(23 60 53 / .16); border-radius: 1.5rem; background: rgb(248 244 236 / .48); box-shadow: 0 30px 80px rgb(23 60 53 / .08); }
 .service-index { display: flex; overflow-x: auto; border-bottom: 1px solid rgb(23 60 53 / .14); scrollbar-width: none; }
 .service-index::-webkit-scrollbar { display: none; }
@@ -230,6 +247,8 @@ a { text-decoration: none; }
 .experience-entry:hover .experience-panel { background: rgb(255 255 255 / .065); border-color: rgb(219 201 167 / .3); transform: translateX(6px); }
 
 @media (min-width: 768px) {
+  .services-intro-rail { grid-template-columns: auto 1fr auto; }
+  .services-intro-count { grid-column: auto; }
   .approach-signals { grid-template-columns: repeat(2, 1fr); }
   .approach-method-steps { grid-template-columns: repeat(3, 1fr); }
   .experience-entry { grid-template-columns: 64px minmax(0, 1fr); gap: 1.5rem; padding-bottom: 1.4rem; }
@@ -243,6 +262,8 @@ a { text-decoration: none; }
 }
 
 @media (min-width: 1024px) {
+  .services-intro-grid { grid-template-columns: 1.25fr .75fr; gap: clamp(4rem, 8vw, 8rem); padding-top: 4.5rem; }
+  .services-intro-guide { margin-bottom: .7rem; padding-left: 2rem; }
   .approach-guide { grid-template-columns: .88fr 1.12fr; }
   .approach-guide-intro { min-height: 520px; padding: 2.5rem; }
   .approach-guide-note { left: 2.5rem; bottom: 2.2rem; }

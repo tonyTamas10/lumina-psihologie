@@ -22,7 +22,7 @@ export function ApproachSection() {
             </div>
           </div>
 
-          <div className="approach-guide mt-16 lg:mt-24">
+          <div data-reveal="scale" className="approach-guide mt-16 lg:mt-24">
             <div data-reveal="left" className="approach-guide-intro">
               <span className="approach-guide-kicker">Un punct de orientare</span>
               <p className="approach-guide-question">Poate fi un moment bun să ceri sprijin dacă…</p>
@@ -39,7 +39,7 @@ export function ApproachSection() {
             </ul>
           </div>
 
-          <div className="approach-method mt-12 lg:mt-16">
+          <div data-reveal="up" className="approach-method mt-12 lg:mt-16">
             <div data-reveal="clip" className="approach-method-intro">
               <span>Cum lucrăm</span>
               <p>Nu primești o rețetă. Construim împreună un mod mai clar de a înțelege ce se întâmplă și ce poți face diferit.</p>

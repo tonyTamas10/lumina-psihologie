@@ -196,9 +196,9 @@ a { text-decoration: none; }
 .process-compass i { position: relative; flex: 1; height: 1px; background: rgb(255 255 255 / .15); }
 .process-compass i::after { content: ''; position: absolute; right: 0; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: #dbc9a7; transform: translateY(-50%); box-shadow: 0 0 0 5px rgb(219 201 167 / .1); }
 .process-cards { display: grid; gap: 1rem; }
-.process-card { position: relative; min-height: 310px; overflow: hidden; border: 1px solid rgb(255 255 255 / .11); border-radius: 1.3rem; background: rgb(255 255 255 / .035); padding: 1.6rem; transition: transform 400ms cubic-bezier(.2,.75,.2,1), background 300ms ease, border-color 300ms ease; }
+.process-card { position: relative; min-height: 310px; overflow: hidden; border: 1px solid rgb(255 255 255 / .11); border-radius: 1.3rem; background: rgb(255 255 255 / .035); padding: 1.6rem; transition: background 300ms ease, border-color 300ms ease; }
 .process-card::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 0; background: #dbc9a7; transition: height 500ms ease; }
-.process-card:hover { background: rgb(255 255 255 / .07); border-color: rgb(219 201 167 / .28); transform: translateY(-5px); }
+.process-card:hover { background: rgb(255 255 255 / .07); border-color: rgb(219 201 167 / .28); }
 .process-card:hover::before { height: 100%; }
 .process-card-number { font-family: Georgia, serif; font-size: 2.2rem; font-style: italic; color: #dbc9a7; }
 .process-card-arrow { position: absolute; right: 1.6rem; bottom: 1.1rem; color: rgb(255 255 255 / .15); font-size: 2rem; transition: color 300ms ease, transform 300ms ease; }
@@ -272,7 +272,6 @@ a { text-decoration: none; }
   .process-cards { grid-template-columns: repeat(2, 1fr); }
   .process-card { min-height: 340px; padding: 2rem; }
   .process-card:nth-child(even) { transform: translateY(3.5rem); }
-  .process-card:nth-child(even):hover { transform: translateY(calc(3.5rem - 5px)); }
 }
 
 @media (min-width: 1024px) {

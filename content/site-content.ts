@@ -94,8 +94,26 @@ export const processSteps = [
 
 export const aboutFacts = [
   { number: '01', label: 'Formare', value: 'Psihoterapie integrativă' },
-  { number: '02', label: 'Practică', value: 'Lucru individual cu adulți' },
-  { number: '03', label: 'Cadru', value: 'Confidențial și colaborativ' },
+  { number: '02', label: 'Lucrez cu', value: 'Adulți, în ședințe individuale' },
+  { number: '03', label: 'Cadrul', value: 'Confidențial, colaborativ, fără judecată' },
+] as const;
+
+export const aboutPrinciples = [
+  {
+    number: '01',
+    title: 'Ascultăm înainte să explicăm',
+    text: 'Pornim de la experiența ta, fără concluzii grăbite și fără presiunea de a spune totul din prima.',
+  },
+  {
+    number: '02',
+    title: 'Înțelegem înainte să schimbăm',
+    text: 'Dăm sens emoțiilor și tiparelor care se repetă, astfel încât schimbarea să nu fie doar o obligație.',
+  },
+  {
+    number: '03',
+    title: 'Alegem pași care pot fi trăiți',
+    text: 'Construim repere realiste pentru viața ta de acum și le ajustăm împreună, în ritmul tău.',
+  },
 ] as const;
 
 export const experienceEntries = [

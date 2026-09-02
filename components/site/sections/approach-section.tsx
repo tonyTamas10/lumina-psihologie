@@ -1,6 +1,5 @@
-import { Fragment } from 'react';
 import { Leaf } from 'lucide-react';
-import { approachSignals, approachSteps, valueRailItems } from '@/content/site-content';
+import { approachSignals, approachSteps } from '@/content/site-content';
 
 export function ApproachSection() {
   return (
@@ -55,13 +54,6 @@ export function ApproachSection() {
         </div>
       </section>
 
-      <div className="value-rail" aria-hidden="true">
-        <div className="value-rail-track">
-          {[...valueRailItems, ...valueRailItems].map((item, index) => (
-            <Fragment key={`${item}-${index}`}><span>{item}</span><i>✦</i></Fragment>
-          ))}
-        </div>
-      </div>
     </>
   );
 }

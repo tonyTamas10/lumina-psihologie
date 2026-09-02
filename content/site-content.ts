@@ -104,5 +104,3 @@ export const experienceEntries = [
   { year: '2020', label: 'Cabinet', title: 'Practică individuală', text: 'Deschiderea cabinetului propriu și consolidarea lucrului individual cu adulți, în format fizic și online.' },
   { year: '2024 — azi', label: 'Evoluție', title: 'Formare continuă', text: 'Supervizare, dezvoltare profesională și specializare în anxietate, relații, atașament și tranziții de viață.' },
 ] as const;
-
-export const valueRailItems = ['claritate', 'spațiu sigur', 'ritmul tău', 'prezență'] as const;

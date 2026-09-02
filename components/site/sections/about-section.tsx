@@ -9,7 +9,6 @@ export function AboutSection() {
           <span className="profile-vertical-label">PSIHOLOGIE · PREZENȚĂ · SCHIMBARE</span>
           <div className="profile-arch">
             <div className="profile-rings" aria-hidden="true"><i /><i /><i /></div>
-            <div className="profile-card-label"><span>04</span><span>Despre practician</span></div>
             <div className="profile-identity">
               <div className="profile-monogram">A<span>I</span></div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#173c35]">{siteConfig.practitioner}</p>
@@ -20,7 +19,7 @@ export function AboutSection() {
           <div data-reveal="right" data-delay="1" className="profile-credential">
             <span className="profile-credential-icon"><Check size={14} aria-hidden="true" /></span>
             <span>Membru CPR</span>
-            <strong>Cod personal / 00000</strong>
+            <strong>Acreditare profesională</strong>
           </div>
           <blockquote data-reveal="left" data-delay="2" className="profile-quote">
             <span>Principiul meu</span>

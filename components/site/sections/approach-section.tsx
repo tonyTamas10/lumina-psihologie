@@ -24,7 +24,7 @@ export function ApproachSection() {
           <div data-reveal="scale" className="approach-guide mt-16 lg:mt-24">
             <div data-reveal="left" className="approach-guide-intro">
               <span className="approach-guide-kicker">Un punct de orientare</span>
-              <p className="approach-guide-question">Poate fi un moment bun să ceri sprijin dacă…</p>
+              <h3 className="approach-guide-question">Poate fi un moment bun să ceri sprijin dacă…</h3>
               <p className="approach-guide-lead">Nu trebuie să aștepți ca lucrurile să devină insuportabile. Uneori, primul semn este doar senzația că ai obosit să le duci la fel.</p>
               <span className="approach-guide-note">Nu este o listă de diagnostic, ci o invitație la reflecție.</span>
             </div>

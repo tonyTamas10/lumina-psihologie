@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react';
 import { ServiceExplorer } from '@/components/site/service-explorer';
 
 export function ServicesSection() {
@@ -21,7 +22,7 @@ export function ServicesSection() {
             <aside data-reveal="right" className="services-intro-guide" aria-label="Cum alegi serviciul potrivit">
               <span>Nu trebuie să alegi perfect din prima</span>
               <p>Fiecare serviciu răspunde unei nevoi diferite — individual, în cuplu, pentru familie sau pentru o evaluare specifică. Dacă nu este clar ce ți se potrivește, stabilim împreună la prima discuție.</p>
-              <a href="#lista-servicii">Explorează cele 6 servicii <i aria-hidden="true">↓</i></a>
+              <a href="#lista-servicii">Explorează cele 6 servicii <i aria-hidden="true"><ArrowDown size={14} strokeWidth={1.6} /></i></a>
             </aside>
           </div>
         </header>

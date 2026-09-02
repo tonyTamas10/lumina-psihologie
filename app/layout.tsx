@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Lumina — Cabinet de Psihologie',
-  description: 'Psihoterapie pentru adulți, în București și online. Un spațiu sigur pentru claritate, echilibru și schimbare autentică.',
+  description: 'Psihoterapie pentru adulți, în cabinet și online. Un spațiu sigur pentru claritate, echilibru și schimbare autentică.',
   openGraph: {
     title: 'Un loc pentru ce simți. — Lumina',
-    description: 'Psihoterapie pentru adulți, în București și online.',
+    description: 'Psihoterapie pentru adulți, în cabinet și online.',
     type: 'website',
     locale: 'ro_RO',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Un loc pentru ce simți — Lumina Cabinet de Psihologie' }],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Un loc pentru ce simți. — Lumina',
-    description: 'Psihoterapie pentru adulți, în București și online.',
+    description: 'Psihoterapie pentru adulți, în cabinet și online.',
     images: ['/og.png'],
   },
 };

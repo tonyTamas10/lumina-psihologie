@@ -11,6 +11,7 @@ export const siteConfig = {
 export const navigationItems = [
   { label: 'Abordare', href: '#abordare' },
   { label: 'Servicii', href: '#servicii' },
+  { label: 'Procesul', href: '#proces' },
   { label: 'Despre mine', href: '#despre' },
   { label: 'Experiență', href: '#experienta' },
 ] as const;
@@ -23,9 +24,14 @@ export const approachSignals = [
 ] as const;
 
 export const approachSteps = [
-  { number: '01', title: 'Clarificăm', text: 'Punem în cuvinte ce simți, ce te apasă și de ce ai nevoie acum.' },
-  { number: '02', title: 'Înțelegem', text: 'Observăm tiparele, reacțiile și povestea din spatele lor, fără judecată.' },
-  { number: '03', title: 'Exersăm', text: 'Transformăm înțelegerea în limite, alegeri și instrumente potrivite vieții tale.' },
+  { number: '01', title: 'Spațiu fără judecată', text: 'Poți spune lucrurile așa cum sunt, fără să le ordonezi sau să le faci mai ușor de auzit.' },
+  { number: '02', title: 'Întrebări cu sens', text: 'Nu căutăm răspunsuri rapide, ci legături care aduc claritate și reduc confuzia.' },
+  { number: '03', title: 'Repere pentru viața reală', text: 'Ceea ce descoperim în ședințe se transformă treptat în alegeri pe care le poți trăi.' },
+] as const;
+
+export const experienceAssurances = [
+  { title: 'Formare continuă', text: 'Învățare și actualizare profesională' },
+  { title: 'Practică reflexivă', text: 'Supervizare, etică și atenție la proces' },
 ] as const;
 
 export const services = [

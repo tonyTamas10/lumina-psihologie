@@ -11,17 +11,20 @@ import { ServicesSection } from '@/components/site/sections/services-section';
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
+    <>
       <ScrollMotion />
+      <a href="#continut-principal" className="skip-link">Sari la conținut</a>
       <SiteHeader />
-      <HeroSection />
-      <ApproachSection />
-      <ServicesSection />
-      <ProcessSection />
-      <AboutSection />
-      <ExperienceSection />
-      <BookingSection />
+      <main id="continut-principal" className="min-h-screen overflow-x-clip bg-background text-foreground">
+        <HeroSection />
+        <ApproachSection />
+        <ServicesSection />
+        <ProcessSection />
+        <AboutSection />
+        <ExperienceSection />
+        <BookingSection />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

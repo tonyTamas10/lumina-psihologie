@@ -3,7 +3,7 @@ import { processSteps } from '@/content/site-content';
 
 export function ProcessSection() {
   return (
-    <section id="proces" className="process-section relative overflow-hidden bg-[#173c35] px-5 py-24 text-[#f5f0e7] md:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="proces" data-header-tone="green" className="process-section relative overflow-hidden bg-[#173c35] px-5 py-24 text-[#f5f0e7] md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1312px]">
         <div className="grid gap-16 lg:grid-cols-[.82fr_1.18fr] lg:gap-24">
           <div data-reveal="left" className="lg:sticky lg:top-32 lg:h-fit">

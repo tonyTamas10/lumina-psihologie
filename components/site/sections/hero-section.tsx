@@ -3,10 +3,10 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section id="acasa" className="relative min-h-[760px] bg-[#173c35] sm:min-h-[820px] lg:min-h-screen">
+    <section id="acasa" data-header-tone="green" className="relative min-h-[760px] bg-[#173c35] sm:min-h-[820px] lg:min-h-screen">
       <div className="hero-media absolute inset-0 lg:left-[48%]" data-parallax="18">
         <Image src="/cabinet-lumina.jpg" alt="Interior cald și luminos al cabinetului de psihologie Lumina" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#102f2b]/50 via-[#102f2b]/10 to-[#102f2b]/80 lg:bg-gradient-to-r lg:from-[#173c35] lg:via-[#173c35]/10 lg:to-transparent" />
+        <div className="hero-veil" aria-hidden="true" />
       </div>
       <div className="hero-outline" aria-hidden="true" />
       <div className="hero-section-index hidden lg:flex" aria-hidden="true"><span>01</span><i /><span>07</span></div>

@@ -37,3 +37,18 @@ public/                   imagini și fișiere publice
 ```
 
 Datele demonstrative despre cabinet, experiență și contact sunt centralizate în `content/site-content.ts` și trebuie înlocuite cu informațiile finale verificate înainte de publicare.
+
+## Formularul de programare
+
+Formularul validează datele în browser și apoi are două comportamente, în funcție
+de `siteConfig.contactEndpoint` din `content/site-content.ts`:
+
+- **gol (implicit)** — mesajul este predat aplicației de e-mail a vizitatorului.
+  Site-ul nu afirmă niciodată că solicitarea a fost trimisă, pentru că trimiterea
+  se întâmplă în afara lui.
+- **completat** — datele sunt trimise prin `POST` (JSON) către acel endpoint, cu
+  stare de încărcare și mesaj de eroare dacă serviciul nu răspunde.
+
+Înainte de publicare, `contactEndpoint` trebuie setat către un serviciu real
+(Formspree, Web3Forms, o rută proprie), altfel solicitările depind de clientul de
+e-mail al vizitatorului.

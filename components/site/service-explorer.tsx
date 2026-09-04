@@ -55,7 +55,11 @@ export function ServiceExplorer() {
 
     event.preventDefault();
     const nextService = services[nextIndex];
-    tabRefs.current[nextIndex]?.focus();
+    const nextTab = tabRefs.current[nextIndex];
+    nextTab?.focus();
+    // Pe ecrane mici lista de servicii derulează orizontal, așa că fila activă
+    // trebuie adusă în cadru — altfel navigarea din tastatură pare că nu face nimic.
+    nextTab?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     selectService(nextService.id);
   };
 
@@ -88,8 +92,6 @@ export function ServiceExplorer() {
         role="tabpanel"
         key={active.id}
         aria-labelledby={`service-tab-${active.id}`}
-        aria-live="polite"
-        aria-busy={isLeaving}
         data-phase={isLeaving ? 'leaving' : 'idle'}
         className="service-detail"
       >
@@ -98,14 +100,14 @@ export function ServiceExplorer() {
         <div className="service-detail-copy relative z-10">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#cbb991]">{active.kicker}</p>
           <h3 className="mt-8 max-w-xl text-[clamp(2.6rem,4vw,4.8rem)] font-normal leading-[0.94] tracking-[-0.055em] text-[#f5f0e7]">{active.title}</h3>
-          <p className="mt-7 max-w-xl text-[15px] leading-7 text-white/68">{active.text}</p>
-          <div className="mt-9 flex flex-wrap gap-2">
-            {active.themes.map((theme) => <span key={theme} className="rounded-full border border-white/20 px-3 py-2 text-[10px] uppercase tracking-[0.12em] text-white/65">{theme}</span>)}
-          </div>
+          <p className="mt-7 max-w-xl text-base leading-7 text-white/80">{active.text}</p>
+          <ul className="mt-9 flex flex-wrap gap-2">
+            {active.themes.map((theme) => <li key={theme} className="rounded-full border border-white/25 px-3 py-2 text-[11px] uppercase tracking-[0.12em] text-white/78">{theme}</li>)}
+          </ul>
         </div>
-        <div className="service-detail-facts relative z-10 mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3">
-          {active.details.map((detail) => <div key={detail} className="bg-[#1a4038] px-4 py-5 text-center text-[11px] uppercase tracking-[0.12em] text-white/65">{detail}</div>)}
-        </div>
+        <ul className="service-detail-facts relative z-10 mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3">
+          {active.details.map((detail) => <li key={detail} className="bg-[#1a4038] px-4 py-5 text-center text-[12px] uppercase tracking-[0.12em] text-white/78">{detail}</li>)}
+        </ul>
         <a href="#programare" className="service-detail-cta relative z-10 mt-8 inline-flex min-h-11 items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#dbc9a7] transition hover:text-white">Solicită o programare <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>
       </article>
     </div>

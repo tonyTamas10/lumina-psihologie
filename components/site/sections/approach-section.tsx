@@ -4,7 +4,7 @@ import { approachSignals, approachSteps } from '@/content/site-content';
 export function ApproachSection() {
   return (
     <>
-      <section id="abordare" className="manifesto-section relative overflow-hidden bg-[#f3efe7] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
+      <section id="abordare" data-header-tone="cream" className="manifesto-section relative overflow-hidden bg-[#f3efe7] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
         <span className="manifesto-number" aria-hidden="true">01</span>
         <div className="mx-auto max-w-[1312px]">
           <div className="grid gap-12 lg:grid-cols-[0.64fr_1.36fr] lg:gap-24">

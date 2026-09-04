@@ -6,6 +6,14 @@ export const siteConfig = {
   phone: '+40 720 000 000',
   phoneHref: '+40720000000',
   address: ['Str. Pictor Arthur Verona', 'București, Sector 1'],
+  url: 'https://lumina-psihologie.ro',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Strada+Pictor+Arthur+Verona%2C+Bucure%C8%99ti',
+  hours: 'Luni – vineri, 10:00 – 20:00',
+  responseTime: 'în maximum 24 de ore lucrătoare',
+  // Endpoint HTTP care primește solicitările de programare (Formspree, Web3Forms,
+  // o rută proprie etc.). Cât timp este gol, formularul predă mesajul aplicației
+  // de e-mail a vizitatorului, fără să pretindă că a fost trimis de site.
+  contactEndpoint: '',
 } as const;
 
 export const navigationItems = [

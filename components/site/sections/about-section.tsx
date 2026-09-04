@@ -3,7 +3,7 @@ import { aboutFacts, aboutPrinciples, siteConfig } from '@/content/site-content'
 
 export function AboutSection() {
   return (
-    <section id="despre" data-reveal className="about-section bg-[#f3efe7] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="despre" data-reveal data-header-tone="cream" className="about-section bg-[#f3efe7] px-5 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="about-layout mx-auto grid max-w-[1312px] gap-16 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
         <div data-reveal="scale" className="profile-composition">
           <span className="profile-vertical-label">PSIHOLOGIE · PREZENȚĂ · SCHIMBARE</span>
@@ -12,7 +12,7 @@ export function AboutSection() {
             <div className="profile-identity">
               <div className="profile-monogram">A<span>I</span></div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#173c35]">{siteConfig.practitioner}</p>
-              <p className="mx-auto mt-3 max-w-[260px] text-sm leading-6 text-[#5b6d66]">{siteConfig.role}</p>
+              <p className="mx-auto mt-3 max-w-[260px] text-sm leading-6 text-[#3d4f48]">{siteConfig.role}</p>
             </div>
             <p className="profile-card-note">O prezență atentă, pentru conversații care au nevoie de timp și siguranță.</p>
           </div>

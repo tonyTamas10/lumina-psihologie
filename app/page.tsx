@@ -1,3 +1,4 @@
+import { ActionBar } from '@/components/site/action-bar';
 import { ScrollMotion } from '@/components/site/scroll-motion';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -15,7 +16,7 @@ export default function Home() {
       <ScrollMotion />
       <a href="#continut-principal" className="skip-link">Sari la conținut</a>
       <SiteHeader />
-      <main id="continut-principal" className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <main id="continut-principal" tabIndex={-1} className="min-h-screen overflow-x-clip bg-background text-foreground outline-none">
         <HeroSection />
         <ApproachSection />
         <ServicesSection />
@@ -25,6 +26,7 @@ export default function Home() {
         <BookingSection />
       </main>
       <SiteFooter />
+      <ActionBar />
     </>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { navigationItems, siteConfig } from '@/content/site-content';
 
 export function SiteHeader() {
@@ -18,8 +18,18 @@ export function SiteHeader() {
       }
     };
 
+    // Un tap în afara meniului îl închide — altfel panoul rămâne peste conținut
+    // până când găsești exact butonul de închidere.
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!(event.target as Element | null)?.closest('.site-header')) setMenuOpen(false);
+    };
+
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+    };
   }, [menuOpen]);
 
   return (
@@ -61,6 +71,10 @@ export function SiteHeader() {
           ))}
         </nav>
         <p>Un parcurs clar, în ritmul tău.</p>
+        <a href={`tel:${siteConfig.phoneHref}`} className="mobile-menu-call" onClick={() => setMenuOpen(false)}>
+          <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
+          {siteConfig.phone}
+        </a>
       </div>
     </header>
   );

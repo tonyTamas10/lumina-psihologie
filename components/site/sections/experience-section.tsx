@@ -2,7 +2,7 @@ import { experienceAssurances, experienceEntries } from '@/content/site-content'
 
 export function ExperienceSection() {
   return (
-    <section id="experienta" className="relative overflow-hidden bg-[#102b27] px-5 py-24 text-[#f5f0e7] md:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="experienta" data-header-tone="deep" className="relative overflow-hidden bg-[#102b27] px-5 py-24 text-[#f5f0e7] md:px-10 md:py-32 lg:px-16 lg:py-40">
       <span className="experience-watermark" aria-hidden="true">EXPERIENȚĂ</span>
       <div className="pointer-events-none absolute -right-48 top-12 size-[520px] rounded-full border border-[#d6c39d]/10" />
       <div className="pointer-events-none absolute -right-24 top-36 size-[330px] rounded-full border border-[#d6c39d]/10" />
